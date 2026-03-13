@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11В Анги - Attendance</title>
+<style>
+body {
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to top, #0e3a8a, #3b82f6);
+    color: white;
+}
+.container{
+    max-width:800px;
+    margin:auto;
+    padding:20px;
+}
+h1{text-align:center; color:#60a5fa;}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+th,td{
+    border:1px solid #fff;
+    padding:8px 12px;
+    text-align:left;
+}
+th{
+    background:#1e293b;
+}
+td input[type="text"]{
+    width:90%;
+    padding:5px;
+    border-radius:4px;
+    border:none;
+}
+td input[type="checkbox"]{
+    transform:scale(1.2);
+    cursor:pointer;
+}
+button{
+    margin-top:20px;
+    padding:10px 20px;
+    font-weight:bold;
+    border:none;
+    border-radius:6px;
+    background:#38bdf8;
+    cursor:pointer;
+}
+button:hover{
+    background:#0ea5e9;
+}
+#footer{
+    text-align:right;
+    padding:10px;
+    font-size:14px;
+    opacity:0.6;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>11В Анги - Attendance</h1>
+<table id="studentTable">
+<tr>
+<th>Нэр</th>
+<th>Tick</th>
+<th>Тэмдэглэл</th>
+</tr>
+</table>
+
+<button onclick="saveData()">Хадгалах</button>
+<div id="msg" style="margin-top:10px; color:#fbbf24;"></div>
+</div>
+
+<div id="footer">Made by: Anha</div>
+
+<script>
+// Хүүхдүүдийн нэрс
+const students=[
+"Азбаяр","Аззаяа","Алтаншагай","Алунгоо","Амаржаргал","Амин-Эрдэнэ","Анударь","Анударь","Анхбат",
+"Баттулга","Батцэцэг","Даваажаргал","Дэмбэрэл","Ирмүүн","Лхагважаргал","Мөнхбилэг","Мөнхзаяа",
+"Мөнхжин","Мөнххүслэн","Мөнхдэлгэр","Насандэлгэр","Мөнхчимэг","Номин","Номингоо","Номин-Эрдэнэ",
+"Номин-Эрдэнэ","Одонтунгалаг","Оюунболор","Сайханбаяр","Санчирмаа","Соёмбо","Төгсбилгүүн","Тэргэлсаран",
+"Халиун","Халиун","Халиун","Ханхүслэн","Хувьтөгөлдөр","Чингүүн","Чингүүн","Чингүүн",
+"Эгшиг","Энхболор","Энхзаяа","Энхмөнх","Энххүслэн","Эрхлэн","Эрххулан","Өсөхбаяр","Золбаяр","Уранзаяа","Хулан"
+];
+
+// Table-д оруулах
+const table=document.getElementById("studentTable");
+students.forEach(name=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`
+        <td>${name}</td>
+        <td><input type="checkbox" class="tick" data-name="${name}"></td>
+        <td><input type="text" class="note" data-name="${name}" placeholder="Тэмдэглэл..."></td>
+    `;
+    table.appendChild(tr);
+});
+
+// Save function
+function saveData(){
+    const data={};
+    document.querySelectorAll(".tick").forEach(cb=>{
+        const note=document.querySelector(`.note[data-name='${cb.dataset.name}']`);
+        data[cb.dataset.name]={
+            tick: cb.checked,
+            note: note.value
+        };
+    });
+    localStorage.setItem("attendance", JSON.stringify(data));
+    document.getElementById("msg").innerText="Хадгалагдлаа!";
+}
+
+// Load saved data
+window.onload=function(){
+    const saved=JSON.parse(localStorage.getItem("attendance")||"{}");
+    document.querySelectorAll(".tick").forEach(cb=>{
+        const note=document.querySelector(`.note[data-name='${cb.dataset.name}']`);
+        if(saved[cb.dataset.name]){
+            cb.checked=saved[cb.dataset.name].tick;
+            note.value=saved[cb.dataset.name].note;
+        }
+    });
+}
+</script>
+
+</body>
+</html>
